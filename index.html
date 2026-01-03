@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>US Team Fleet — Video</title>
+  <link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <header class="top">
+        <div class="brand">
+          <img src="/logo.svg" alt="US Team Fleet" class="logo" />
+          <div>
+            <div class="brand__name">US Team Fleet</div>
+            <div class="brand__sub" id="subtitle">Drop / Hook — Video</div>
+          </div>
+        </div>
+
+        <div class="lang">
+          <button type="button" class="seg active" data-lang="ru">RU</button>
+          <button type="button" class="seg" data-lang="en">EN</button>
+        </div>
+      </header>
+
+      <p class="lead" id="policy">
+        Отправь видео — оно улетит в Telegram. Локация обязательна.
+      </p>
+
+      <form id="form">
+        <div class="grid">
+          <label class="field">
+            <span id="lblType">Тип</span>
+            <select name="event_type" required>
+              <option value="Hook">Hook</option>
+              <option value="Drop">Drop</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span id="lblTruck">Truck #</span>
+            <input name="truck_number" type="text" inputmode="numeric" required/>
+          </label>
+
+          <label class="field">
+            <span id="lblFirst">Имя</span>
+            <input name="driver_first" type="text" required/>
+          </label>
+
+          <label class="field">
+            <span id="lblLast">Фамилия</span>
+            <input name="driver_last" type="text" required/>
+          </label>
+
+          <label class="field">
+            <span id="lblPick">Берёт трейлер (если нет — напиши "нет")</span>
+            <input name="trailer_pick" type="text" placeholder="нет"/>
+          </label>
+
+          <label class="field">
+            <span id="lblDrop">Оставил трейлер (если нет — напиши "нет")</span>
+            <input name="trailer_drop" type="text" placeholder="нет"/>
+          </label>
+
+          <label class="field field--full">
+            <span id="lblNotes">Примечания</span>
+            <textarea name="notes" rows="3" placeholder=""></textarea>
+          </label>
+        </div>
+
+        <div class="block">
+          <div class="block__row">
+            <button type="button" id="btnLoc" class="btn">Локация</button>
+            <span class="hint" id="locHint">Нужно разрешение на геолокацию</span>
+          </div>
+          <input type="hidden" name="lat" id="lat"/>
+          <input type="hidden" name="lng" id="lng"/>
+        </div>
+
+        <div class="block">
+          <div class="block__title" id="videoTitle">Выберите 1 видео (mp4/mov/webm)</div>
+          <input name="video" id="video" type="file" accept="video/*" required/>
+          <div class="hint" id="videoHint">Видео не выбрано</div>
+        </div>
+
+        <button class="btn-primary" id="btnSend" type="submit">Отправить</button>
+
+        <p class="ok" id="ok" hidden>Готово ✔</p>
+        <p class="err" id="err" hidden></p>
+
+        <footer class="footer">
+          <em>“It's our duty to lead people to the light”</em><br/>— D. Miller
+        </footer>
+      </form>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
